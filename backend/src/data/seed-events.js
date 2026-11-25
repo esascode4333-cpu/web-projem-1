@@ -3,7 +3,7 @@ export const seedEvents = [
     title: "Kariyer Günleri 2026", 
     category: "Seminer", 
     capacity: 100, 
-    date: "2026-12-01", 
+    date: "01-12-2026", 
     time: "14:00", 
     location: "A Blok Konferans Salonu", 
     description: "Mezunlarla kariyer söyleşileri ve şirket standları." 
@@ -12,7 +12,7 @@ export const seedEvents = [
     title: "Git Atölyesi", 
     category: "Atölye", 
     capacity: 30, 
-    date: "2026-12-05", 
+    date: "15-10-2026", 
     time: "10:00", 
     location: "Bilgisayar Laboratuvarı 1", 
     description: "Git ve GitHub ile ilk adımlar." 
@@ -21,7 +21,7 @@ export const seedEvents = [
     title: "Yapay Zeka Söyleşisi", 
     category: "Söyleşi", 
     capacity: 50, 
-    date: "2026-12-10", 
+    date: "08-12-2026", 
     time: "15:30", 
     location: "Kütüphane", 
     description: "Trendler üzerine sohbet." 
@@ -30,7 +30,7 @@ export const seedEvents = [
     title: "Hackathon 2026", 
     category: "Yarışma", 
     capacity: 150, 
-    date: "2026-12-15", 
+    date: "05-11-2026", 
     time: "09:00", 
     location: "Spor Salonu", 
     description: "24 saatlik maraton." 
@@ -39,7 +39,7 @@ export const seedEvents = [
     title: "Siber Güvenlik Semineri", 
     category: "Seminer", 
     capacity: 80, 
-    date: "2026-12-20", 
+    date: "15-12-2026", 
     time: "13:00", 
     location: "B Blok Amfi", 
     description: "Temel önlemler." 
@@ -48,7 +48,7 @@ export const seedEvents = [
     title: "React Native Atölyesi", 
     category: "Atölye", 
     capacity: 40, 
-    date: "2026-12-25", 
+    date: "17-12-2026", 
     time: "11:00", 
     location: "Bilgisayar Lab 2", 
     description: "Mobil programlamaya giriş." 

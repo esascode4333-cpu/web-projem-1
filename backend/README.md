@@ -1,88 +1,91 @@
-# Kampüs Etkinlikleri API - Sprint 7
+# Kampüs Etkinlikleri API (Sprint 9)
 
-## REST Sözleşmesi
+**Öğrenci:** Selim Aydın  
+**Öğrenci No:** 2311012055  
 
-| Method | Endpoint      | Amaç            | Başarılı | Hata     | Durum     |
-|--------|---------------|-----------------|----------|----------|-----------|
-| GET    | /events       | Listeyi getir   | 200      | -        | Bu sprint |
-| GET    | /events/:id   | Tek etkinlik    | 200      | 404      | Bu sprint |
-| POST   | /events       | Yeni etkinlik   | 201      | 400      | Bu sprint |
-| PATCH  | /events/:id   | Güncelle        | 200      | 400, 404 | Sprint 9  |
-| DELETE | /events/:id   | Sil             | 204      | 404      | Sprint 9  |
+Kampüs etkinliklerini yönetmek için **Node.js**, **Express** ve **MongoDB Atlas (Mongoose)** ile geliştirilmiş REST API projesidir. Sprint 9 kapsamında tarih biçimlendirme (`GG-AA-YYYY`), kısmi güncelleme (`PATCH`), silme (`DELETE`), arama/kategori filtreleme, yaklaşan etkinlikler uç noktası ve otomatik API testleri eklenmiştir.
 
-Bütün hatalar aynı biçimde döndürülür:
-`{ "error": { "message": "Event not found" } }`
-```[cite: 12]
+## Kullanılan Teknolojiler
 
----
+- **Backend:** Node.js, Express
+- **Veritabanı:** MongoDB Atlas, Mongoose
+- **Test:** Postman Collection Runner, Newman
 
-### Adım 6: Bellek İçi Veri (`events.js`)
-Frontend'de (React tarafında) kullandığımız 6 sahte etkinliği artık backend'e, yani kendi veritabanımıza (şimdilik bellek/RAM) taşıyoruz. Teslim kurallarına göre **başlık, yer ve açıklamaları kendine göre uydurmalısın**. İd'ler ise `event-1`, `event-2` şeklinde kalacak.
+## Proje Yapısı
 
-**`src/data/events.js`** dosyasını aç ve içine şu şablonu yapıştır (istersen başlık ve açıklamaları kendi zevkine göre değiştirebilirsin):
+```text
+backend/
+├── requests/
+│   └── run-results.json      # Postman Collection Runner test sonuçları (45/45)
+└── src/
+    ├── controllers/
+    │   └── event-controller.js
+    ├── data/
+    │   └── seed-events.js    # 6 örnek etkinlik (2 geçmiş, 4 gelecek tarihli)
+    ├── models/
+    │   └── event-model.js
+    ├── routes/
+    │   └── event-routes.js
+    └── utils/
+        └── date.js           # GG-AA-YYYY tarih dönüştürme ve todayStart yardımcıları
+```
 
-```javascript
-export const events = [
-  {
-    id: "event-1",
-    title: "Geleceğin Yazılımcıları Zirvesi",
-    category: "Seminer",
-    capacity: 100,
-    date: "2026-10-12",
-    time: "14:00",
-    location: "A Blok Konferans Salonu",
-    description: "Yapay zeka ve web teknolojileri üzerine uzman konuşmacıların yer alacağı kapsamlı zirve."
-  },
-  {
-    id: "event-2",
-    title: "Robotik ve Otonom Sistemler",
-    category: "Atölye",
-    capacity: 30,
-    date: "2026-10-15",
-    time: "10:00",
-    location: "Mekatronik Laboratuvarı",
-    description: "Otonom araçlar üzerine uygulamalı atölye çalışması."
-  },
-  {
-    id: "event-3",
-    title: "Kariyer Söyleşileri: Teknoloji Sektörü",
-    category: "Söyleşi",
-    capacity: 50,
-    date: "2026-10-20",
-    time: "15:30",
-    location: "Öğrenci Merkezi",
-    description: "Mezun öğrencilerimizle sektör tecrübeleri üzerine samimi bir söyleşi."
-  },
-  {
-    id: "event-4",
-    title: "Hackathon: Kampüs Sorunlarına Çözüm",
-    category: "Yarışma",
-    capacity: 60,
-    date: "2026-11-05",
-    time: "09:00",
-    location: "Merkezi Kütüphane",
-    description: "Kampüs hayatını kolaylaştıracak fikirlerin yarışacağı 24 saatlik hackathon."
-  },
-  {
-    id: "event-5",
-    title: "Girişimcilik 101 Semineri",
-    category: "Seminer",
-    capacity: 150,
-    date: "2026-11-12",
-    time: "13:00",
-    location: "B Blok Amfi 2",
-    description: "Kendi start-up'ını kurmak isteyen öğrenciler için temel adımlar."
-  },
-  {
-    id: "event-6",
-    title: "React ve Modern Web Geliştirme",
-    category: "Atölye",
-    capacity: 40,
-    date: "2026-11-18",
-    time: "16:00",
-    location: "Bilgisayar Lab 3",
-    description: "Sıfırdan ileri seviye React hook'ları ve komponent yapısı üzerine atölye."
-  }
-];
-```[cite: 12]
+## Kurulum ve Çalıştırma
 
+1. Backend klasörüne geçin ve bağımlılıkları yükleyin:
+   ```bash
+   cd backend
+   npm install
+   ```
+
+2. `backend/.env` dosyasını oluşturup MongoDB Atlas bağlantı bilgilerinizi ekleyin (`.env` dosyası güvenlik gereği repoya dahil edilmemiştir):
+   ```env
+   MONGODB_URI=<mongodb_atlas_baglanti_adresi>
+   PORT=3000
+   ```
+
+3. Veritabanını başlangıç verileriyle doldurun (6 etkinlik ekler):
+   ```bash
+   npm run seed
+   ```
+
+4. Geliştirme sunucusunu başlatın:
+   ```bash
+   npm run dev
+   ```
+   Sunucu varsayılan olarak `http://localhost:3000` adresinde çalışır.
+
+## API Endpoint'leri
+
+| Metod | Yol | Açıklama | Durum Kodu |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/health` | Sunucu ve öğrenci bilgisi durum kontrolü | `200` |
+| `GET` | `/events` | Tüm etkinlikleri tarihe göre sıralı listeler (`?category=` ve `?search=` destekler) | `200` |
+| `GET` | `/events/upcoming` | Bugün ve sonraki tarihli yaklaşan etkinlikleri sıralı getirir | `200` |
+| `GET` | `/events/:id` | ID değerine göre tek bir etkinliği getirir | `200` / `404` |
+| `POST` | `/events` | Yeni etkinlik oluşturur | `201` / `400` |
+| `PATCH` | `/events/:id` | Mevcut etkinliğin gönderilen alanlarını günceller | `200` / `400` / `404` |
+| `DELETE` | `/events/:id` | Belirtilen etkinliği siler | `204` / `404` |
+
+### Arama ve Filtreleme Örnekleri
+
+- Kategoriye göre filtreleme: `GET /events?category=Atölye`
+- Başlıkta büyük/küçük harf duyarsız arama: `GET /events?search=atölye`
+- Birlikte kullanım: `GET /events?search=atölye&category=Atölye`
+
+### Tarih Biçimi ve Doğrulama Kuralları
+
+- **Tarih Biçimi:** Tüm tarihler API giriş ve çıkışlarında `GG-AA-YYYY` biçimindedir (örnek: `01-12-2026`). Veritabanında `Date` olarak saklanır ve Mongoose getter/setter fonksiyonları ile dönüştürülür.
+- **Korumalı Alanlar:** `PATCH` isteklerinde `_id`, `createdAt`, `updatedAt` ve `__v` alanlarının değiştirilmesine izin verilmez (`400 Bad Request`).
+- **Hata Yönetimi:** Boş gövde, geçersiz enum/tarih değerleri `400`; geçersiz ObjectId veya bulunamayan kayıtlar `404` döndürür.
+
+## Otomatik Testler (Postman & Newman)
+
+Sunucu açıkken (`npm run dev`) aşağıdaki komutla tüm test paketi terminal üzerinden çalıştırılabilir:
+
+```bash
+newman run [https://webdersi.vercel.app/test.json](https://webdersi.vercel.app/test.json)
+```
+
+- **Sonuç:** 18 istek, 45/45 test başarılı, 0 hata.
+- **Dışa Aktarılan Rapor:** `backend/requests/run-results.json`
