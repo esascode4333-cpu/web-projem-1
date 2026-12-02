@@ -490,7 +490,7 @@
               "",
               "pm.test(\"Yanlis parola hata mesaji kaydedildi\", function () {",
               "  const body = pm.response.json();",
-              "  const errMsg = body.message || body.error;",
+              "  const errMsg = body.error?.message || body.message || body.error;",
               "  pm.expect(errMsg).to.be.a(\"string\").and.not.empty;",
               "  pm.collectionVariables.set(\"wrongPassMsg\", errMsg);",
               "});"
@@ -539,7 +539,7 @@
               "",
               "pm.test(\"Yanlis parola ve olmayan e-posta mesaji ayni\", function () {",
               "  const body = pm.response.json();",
-              "  const errMsg = body.message || body.error;",
+              "  const errMsg = body.error?.message || body.message || body.error;",
               "  const expectedMsg = pm.collectionVariables.get(\"wrongPassMsg\");",
               "  pm.expect(errMsg).to.eql(expectedMsg);",
               "});"
