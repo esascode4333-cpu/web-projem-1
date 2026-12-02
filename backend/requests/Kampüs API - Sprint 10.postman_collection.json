@@ -15,7 +15,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              ""
+              "pm.test(\"Kullanici A kayit 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});"
             ]
           }
         }
@@ -55,7 +57,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              ""
+              "pm.test(\"Kullanici B kayit 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});"
             ]
           }
         }
@@ -96,7 +100,11 @@
             "type": "text/javascript",
             "exec": [
               "const res = pm.response.json();",
-              "pm.collectionVariables.set(\"tokenA\", res.token);"
+              "pm.collectionVariables.set(\"tokenA\", res.token);",
+              "pm.test(\"Login 200 ve token dondu\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property(\"token\");",
+              "});"
             ]
           }
         }
@@ -137,7 +145,11 @@
             "type": "text/javascript",
             "exec": [
               "const res = pm.response.json();",
-              "pm.collectionVariables.set(\"tokenB\", res.token);"
+              "pm.collectionVariables.set(\"tokenB\", res.token);",
+              "pm.test(\"Login 200 ve token dondu\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.have.property(\"token\");",
+              "});"
             ]
           }
         }
@@ -178,7 +190,10 @@
             "type": "text/javascript",
             "exec": [
               "const res = pm.response.json();",
-              "pm.collectionVariables.set(\"eventId\", res._id);"
+              "pm.collectionVariables.set(\"eventId\", res._id);",
+              "pm.test(\"Etkinlik olusturma 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});"
             ]
           }
         }
@@ -227,7 +242,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              ""
+              "pm.test(\"Baskasinin etkinligi PATCH 403\", function () {",
+              "  pm.response.to.have.status(403);",
+              "});"
             ]
           }
         }
@@ -277,7 +294,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              ""
+              "pm.test(\"Baskasinin etkinligi DELETE 403\", function () {",
+              "  pm.response.to.have.status(403);",
+              "});"
             ]
           }
         }
@@ -327,7 +346,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              ""
+              "pm.test(\"Kendi etkinligim PATCH 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
             ]
           }
         }
@@ -377,7 +398,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              ""
+              "pm.test(\"Kendi etkinligim DELETE 204\", function () {",
+              "  pm.response.to.have.status(204);",
+              "});"
             ]
           }
         }
@@ -418,7 +441,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              ""
+              "pm.test(\"Bozuk token /auth/me 401\", function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
             ]
           }
         }
@@ -450,6 +475,117 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "yanlış parola",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Yanlis parola 401 doner\", function () {",
+              "  pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"Yanlis parola hata mesaji kaydedildi\", function () {",
+              "  const body = pm.response.json();",
+              "  const errMsg = body.message || body.error;",
+              "  pm.expect(errMsg).to.be.a(\"string\").and.not.empty;",
+              "  pm.collectionVariables.set(\"wrongPassMsg\", errMsg);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"a@test.com\",\r\n  \"password\": \"YanlisParola123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "olmayan e posta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Olmayan e-posta 401 doner\", function () {",
+              "  pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"Yanlis parola ve olmayan e-posta mesaji ayni\", function () {",
+              "  const body = pm.response.json();",
+              "  const errMsg = body.message || body.error;",
+              "  const expectedMsg = pm.collectionVariables.get(\"wrongPassMsg\");",
+              "  pm.expect(errMsg).to.eql(expectedMsg);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"olmayan_kullanici_999@test.com\",\r\n  \"password\": \"HerhangiBirParola123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "pm.test(\"Yanitta passwordHash yok\", function () {\r",
+          "  pm.expect(pm.response.text() || \"\").to.not.include(\"passwordHash\");\r",
+          "});"
+        ],
+        "type": "text/javascript"
+      }
     }
   ],
   "variable": [
